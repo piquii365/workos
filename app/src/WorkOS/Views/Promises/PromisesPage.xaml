@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<common:ViewModelPage x:Class="WorkOS.Views.Promises.PromisesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:common="clr-namespace:WorkOS.Views.Common"
+    xmlns:vm="clr-namespace:WorkOS.Core.Promises.ViewModels;assembly=WorkOS.Core"
+    xmlns:promises="clr-namespace:WorkOS.Core.Promises.Entities;assembly=WorkOS.Core"
+    x:TypeArguments="vm:PromisesViewModel"
+    x:DataType="vm:PromisesViewModel"
+    Title="{Binding Title}">
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="8">
+        <Label Text="{Binding Message}" IsVisible="{Binding HasMessage}" Style="{StaticResource Notice}" />
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Groups}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:PromiseGroup">
+                    <VerticalStackLayout>
+                        <Label Text="{Binding Name}" Style="{StaticResource Heading}" />
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Items}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="promises:Commitment">
+                                    <Border Style="{StaticResource Card}">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <VerticalStackLayout>
+                                                <Label Text="{Binding What}" FontAttributes="Bold" />
+                                                <Label Text="{Binding Person, StringFormat='To {0}'}" Style="{StaticResource Muted}" />
+                                                <Label Text="{Binding DueAt, Converter={StaticResource LocalTime}}" Style="{StaticResource Muted}" />
+                                            </VerticalStackLayout>
+                                            <Button Grid.Column="1" Text="Kept" VerticalOptions="Center"
+                                                Command="{Binding KeepCommand, Source={RelativeSource AncestorType={x:Type vm:PromisesViewModel}}, x:DataType=vm:PromisesViewModel}"
+                                                CommandParameter="{Binding .}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</common:ViewModelPage>

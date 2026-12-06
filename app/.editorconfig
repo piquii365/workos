@@ -1,0 +1,43 @@
+root = true
+
+[*]
+indent_style = space
+indent_size = 4
+end_of_line = lf
+insert_final_newline = true
+charset = utf-8
+
+[*.{xml,csproj,props,slnx,xaml,json}]
+indent_size = 2
+
+[*.cs]
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_using_directive_placement = outside_namespace
+dotnet_sort_system_directives_first = true
+# Test method names use underscores
+dotnet_diagnostic.CA1707.severity = none
+# Domain exceptions don't need every standard constructor
+dotnet_diagnostic.CA1032.severity = none
+# Our app isn't localized
+dotnet_diagnostic.CA1303.severity = none
+dotnet_diagnostic.CA1305.severity = none
+dotnet_diagnostic.CA1304.severity = none
+dotnet_diagnostic.CA1311.severity = none
+# ConfigureAwait isn't needed in an app (UI code needs the context)
+dotnet_diagnostic.CA2007.severity = none
+# Lists on DTOs are intended (System.Text.Json)
+dotnet_diagnostic.CA2227.severity = none
+dotnet_diagnostic.CA1002.severity = none
+# Entities expose DateTime-returning methods named like properties on purpose
+dotnet_diagnostic.CA1024.severity = none
+# Engines use GUID-keyed dictionaries deliberately
+dotnet_diagnostic.CA1854.severity = suggestion
+# Enum names like Note/Task are domain words
+dotnet_diagnostic.CA1716.severity = none
+dotnet_diagnostic.CA1720.severity = none
+# Async void is only in UI event handlers (App)
+dotnet_diagnostic.CA1515.severity = none
+dotnet_diagnostic.CA1062.severity = none
+dotnet_diagnostic.CA1031.severity = suggestion
+dotnet_diagnostic.CA1848.severity = none
+dotnet_diagnostic.CA1812.severity = none

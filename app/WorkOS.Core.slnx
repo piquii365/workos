@@ -1,0 +1,5 @@
+<!-- Core and tests only: builds on Linux/CI without the MAUI workload -->
+<Solution>
+  <Project Path="src/WorkOS.Core/WorkOS.Core.csproj" />
+  <Project Path="tests/WorkOS.Core.Tests/WorkOS.Core.Tests.csproj" />
+</Solution>

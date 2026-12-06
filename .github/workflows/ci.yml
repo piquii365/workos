@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: App core (.NET tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: app/global.json
+      - name: Test
+        working-directory: app
+        run: dotnet test WorkOS.Core.slnx --configuration Release
+
+  maui:
+    name: MAUI app (Android build)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: app/global.json
+      - name: Install MAUI workload
+        run: dotnet workload install maui-android
+      - name: Build Android
+        working-directory: app
+        run: dotnet build src/WorkOS/WorkOS.csproj -f net10.0-android --configuration Release
+
+  api:
+    name: Laravel API
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, sqlite3
+          coverage: none
+      - name: Install
+        run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Lint
+        run: vendor/bin/pint --test
+      - name: Test
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan test
+      - name: Audit dependencies
+        run: composer audit

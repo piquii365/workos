@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Graph</title>
+  <style>
+    html, body, #cy { margin: 0; height: 100%; width: 100%; font-family: system-ui, sans-serif; }
+    #empty { position: absolute; top: 40%; width: 100%; text-align: center; color: #888; display: none; }
+  </style>
+  <script src="_framework/hybridwebview.js"></script>
+  <script src="cytoscape.min.js"></script>
+  <script src="cytoscape-dagre.min.js"></script>
+</head>
+<body>
+  <div id="cy"></div>
+  <div id="empty">No linked tasks yet. Link tasks from a task's detail page.</div>
+  <script>
+    // This page only draws. Every state, colour choice and number comes from GraphService in the app.
+    cytoscape.use(cytoscapeDagre);
+    const cy = cytoscape({
+      container: document.getElementById('cy'),
+      wheelSensitivity: 0.3,
+      style: [
+        { selector: 'node', style: {
+            'label': 'data(label)', 'text-wrap': 'wrap', 'text-max-width': 120, 'font-size': 11,
+            'text-valign': 'center', 'color': '#fff', 'width': 140, 'height': 44, 'shape': 'round-rectangle',
+            'background-color': '#5C6BC0' } },
+        { selector: 'node[state = "done"]', style: { 'background-color': '#9E9E9E' } },
+        { selector: 'node[state = "late"]', style: { 'background-color': '#C62828' } },
+        { selector: 'node[state = "active"]', style: { 'background-color': '#2E7D32' } },
+        { selector: 'node[?external]', style: { 'border-width': 2, 'border-style': 'dashed', 'border-color': '#333' } },
+        { selector: 'node[?critical]', style: { 'border-width': 4, 'border-color': '#EF6C00' } },
+        { selector: 'node[?highlighted]', style: { 'border-width': 4, 'border-color': '#FFD600' } },
+        { selector: 'node[daysMoved != 0]', style: { 'label': (n) => n.data('label') + '\n+' + n.data('daysMoved') + 'd' } },
+        { selector: 'edge', style: {
+            'width': 2, 'curve-style': 'bezier', 'target-arrow-shape': 'triangle',
+            'line-color': '#90A4AE', 'target-arrow-color': '#90A4AE' } },
+        { selector: 'edge[type = "waiting_on"]', style: { 'line-style': 'dashed' } }
+      ]
+    });
+
+    // Called by the app with the elements JSON: { nodes: [...], edges: [...] }
+    window.loadGraph = function (json) {
+      const elements = typeof json === 'string' ? JSON.parse(json) : json;
+      cy.elements().remove();
+      cy.add(elements);
+      document.getElementById('empty').style.display = elements.nodes.length ? 'none' : 'block';
+      cy.layout({ name: 'dagre', rankDir: 'LR', nodeSep: 30, rankSep: 60 }).run();
+      cy.fit(undefined, 30);
+      return true;
+    };
+
+    cy.on('tap', 'node', (e) => window.HybridWebView.SendRawMessage('node:' + e.target.id()));
+    window.addEventListener('load', () => window.HybridWebView.SendRawMessage('ready'));
+  </script>
+</body>
+</html>

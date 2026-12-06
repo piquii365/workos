@@ -1,0 +1,10 @@
+global using Microsoft.Extensions.DependencyInjection;
+global using Microsoft.Extensions.Logging;
+global using WorkOS.Core.Inbox.Entities;
+global using WorkOS.Core.Notes.Entities;
+global using WorkOS.Core.Projects.Entities;
+global using WorkOS.Core.Promises.Entities;
+global using WorkOS.Core.Shared.Entities;
+global using WorkOS.Core.Tasks.Entities;
+global using WorkOS.Core.Time.Entities;
+global using TaskStatus = WorkOS.Core.Tasks.Entities.TaskStatus;

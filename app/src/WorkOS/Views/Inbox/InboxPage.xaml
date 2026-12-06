@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<common:ViewModelPage x:Class="WorkOS.Views.Inbox.InboxPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:common="clr-namespace:WorkOS.Views.Common"
+    xmlns:vm="clr-namespace:WorkOS.Core.Inbox.ViewModels;assembly=WorkOS.Core"
+    x:TypeArguments="vm:InboxViewModel"
+    x:DataType="vm:InboxViewModel"
+    Title="{Binding Title}">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="10">
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+            <Entry Text="{Binding QuickText}" Placeholder="Capture anything…" ReturnCommand="{Binding SaveTextCommand}" />
+            <Button Grid.Column="1" Text="Save" Command="{Binding SaveTextCommand}" />
+            <Button Grid.Column="2" Text="🎙" Command="{Binding ToggleRecordingCommand}" />
+        </Grid>
+        <VerticalStackLayout Grid.Row="1">
+            <Label Text="Recording… tap 🎙 again to stop" IsVisible="{Binding IsRecording}" TextColor="{StaticResource Danger}" />
+            <Label Text="{Binding Message}" IsVisible="{Binding HasMessage}" Style="{StaticResource Notice}" />
+        </VerticalStackLayout>
+        <RefreshView Grid.Row="2" Command="{Binding LoadCommand}" IsRefreshing="{Binding IsBusy}">
+            <CollectionView ItemsSource="{Binding Cards}" SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Text="Inbox zero." Style="{StaticResource Muted}" HorizontalOptions="Center" Margin="0,40" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CaptureCardViewModel">
+                        <Border Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="{Binding Text}" FontAttributes="Bold" />
+                                <Label Text="{Binding Status}" Style="{StaticResource Muted}" />
+                                <Label Text="{Binding Notice}" IsVisible="{Binding Notice, Converter={StaticResource NotNull}}" Style="{StaticResource Notice}" />
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Suggestions}" Spacing="4">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:SuggestionRowViewModel">
+                                            <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="6">
+                                                <CheckBox IsChecked="{Binding Accepted}" />
+                                                <Label Grid.Column="1" Text="{Binding Kind}" Style="{StaticResource Muted}" VerticalOptions="Center" />
+                                                <Entry Grid.Column="2" Text="{Binding Title}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                                <HorizontalStackLayout Spacing="8">
+                                    <Button Text="Confirm" IsVisible="{Binding HasSuggestions}"
+                                        Command="{Binding ConfirmCommand, Source={RelativeSource AncestorType={x:Type vm:InboxViewModel}}, x:DataType=vm:InboxViewModel}"
+                                        CommandParameter="{Binding .}" />
+                                    <Button Text="Discard"
+                                        Command="{Binding DiscardCommand, Source={RelativeSource AncestorType={x:Type vm:InboxViewModel}}, x:DataType=vm:InboxViewModel}"
+                                        CommandParameter="{Binding .}" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</common:ViewModelPage>

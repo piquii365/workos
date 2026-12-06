@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell x:Class="WorkOS.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:today="clr-namespace:WorkOS.Views.Today"
+       xmlns:inbox="clr-namespace:WorkOS.Views.Inbox"
+       xmlns:tasks="clr-namespace:WorkOS.Views.Tasks"
+       xmlns:notes="clr-namespace:WorkOS.Views.Notes"
+       xmlns:graph="clr-namespace:WorkOS.Views.Graph"
+       xmlns:auth="clr-namespace:WorkOS.Views.Auth"
+       Shell.FlyoutBehavior="Disabled"
+       Title="WorkOS">
+
+    <ShellContent Route="login" ContentTemplate="{DataTemplate auth:LoginPage}" Shell.TabBarIsVisible="False" />
+
+    <!-- Five tabs is the most a phone handles comfortably. Promises and Open loops sit behind badges on Today. -->
+    <TabBar Route="main">
+        <ShellContent Title="Today" Route="today" ContentTemplate="{DataTemplate today:TodayPage}" />
+        <ShellContent Title="Inbox" Route="inbox" ContentTemplate="{DataTemplate inbox:InboxPage}" />
+        <ShellContent Title="Tasks" Route="tasks" ContentTemplate="{DataTemplate tasks:TasksPage}" />
+        <ShellContent Title="Notes" Route="notes" ContentTemplate="{DataTemplate notes:NotesPage}" />
+        <ShellContent Title="Graph" Route="graph" ContentTemplate="{DataTemplate graph:GraphPage}" />
+    </TabBar>
+</Shell>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<common:ViewModelPage x:Class="WorkOS.Views.Tasks.TaskDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:common="clr-namespace:WorkOS.Views.Common"
+    xmlns:vm="clr-namespace:WorkOS.Core.Tasks.ViewModels;assembly=WorkOS.Core"
+    x:TypeArguments="vm:TaskDetailViewModel"
+    x:DataType="vm:TaskDetailViewModel"
+    Title="{Binding Title}">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+        <Label Text="{Binding Message}" IsVisible="{Binding HasMessage}" Style="{StaticResource Notice}" />
+            <Label Text="{Binding Item.Title}" Style="{StaticResource Heading}" />
+            <Label Text="{Binding Item.Status}" Style="{StaticResource Muted}" />
+            <Label Text="{Binding Item.DueAt, Converter={StaticResource LocalTime}, StringFormat='Due {0}'}" />
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="Start" Command="{Binding StartCommand}" />
+                <Button Text="Done" Command="{Binding CompleteCommand}" BackgroundColor="{StaticResource Success}" />
+            </HorizontalStackLayout>
+
+            <Label Text="Impact" Style="{StaticResource Heading}" />
+            <Label Text="{Binding ImpactSummary}" IsVisible="{Binding ImpactSummary, Converter={StaticResource NotNull}}" />
+            <CollectionView ItemsSource="{Binding WhyLateLines}" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="x:String"><Label Text="{Binding .}" Style="{StaticResource Muted}" /></DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="{Binding SlipDays, StringFormat='What if this slips {0} days?'}" />
+            <Stepper Value="{Binding SlipDays}" Minimum="0" Maximum="30" Increment="1" />
+            <CollectionView ItemsSource="{Binding WhatIfLines}" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="x:String"><Label Text="{Binding .}" /></DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Move the due date" Style="{StaticResource Heading}" />
+            <DatePicker Date="{Binding NewDue}" />
+            <Entry Text="{Binding RescheduleReason}" Placeholder="Why is it moving?" />
+            <Button Text="Reschedule" Command="{Binding RescheduleCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</common:ViewModelPage>

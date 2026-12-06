@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:common="clr-namespace:WorkOS.Views.Common"
+             x:Class="WorkOS.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <common:NotNullConverter x:Key="NotNull" />
+            <common:InvertBoolConverter x:Key="Not" />
+            <common:LocalTimeConverter x:Key="LocalTime" />
+
+            <Color x:Key="Success">#2E7D32</Color>
+            <Color x:Key="Danger">#C62828</Color>
+            <Color x:Key="Warning">#EF6C00</Color>
+
+            <Style x:Key="Card" TargetType="Border">
+                <Setter Property="Padding" Value="12" />
+                <Setter Property="Margin" Value="0,0,0,8" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+                <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}" />
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}" />
+            </Style>
+            <Style x:Key="Muted" TargetType="Label">
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}" />
+            </Style>
+            <Style x:Key="Notice" TargetType="Label">
+                <Setter Property="Padding" Value="10" />
+                <Setter Property="BackgroundColor" Value="#FFF4E5" />
+                <Setter Property="TextColor" Value="#7A4100" />
+            </Style>
+            <Style x:Key="Heading" TargetType="Label">
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="Margin" Value="0,8,0,4" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

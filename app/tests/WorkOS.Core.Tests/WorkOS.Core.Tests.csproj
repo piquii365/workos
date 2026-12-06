@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- Test code style: underscores in names, no ConfigureAwait -->
+    <NoWarn>$(NoWarn);CA1707;CA2007;CA1515;CA1861;CA2000;CA1001</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="NetArchTest.Rules" Version="1.3.2" />
+    <PackageReference Include="NSubstitute" Version="6.2.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\WorkOS.Core\WorkOS.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Using Include="AwesomeAssertions" />
+    <Using Include="WorkOS.Core.Inbox.Entities" />
+    <Using Include="WorkOS.Core.Notes.Entities" />
+    <Using Include="WorkOS.Core.Projects.Entities" />
+    <Using Include="WorkOS.Core.Promises.Entities" />
+    <Using Include="WorkOS.Core.Shared.Entities" />
+    <Using Include="WorkOS.Core.Tasks.Entities" />
+    <Using Include="WorkOS.Core.Time.Entities" />
+    <Using Include="WorkOS.Core.Tests.Shared" />
+    <Using Include="WorkOS.Core.Tasks.Entities.TaskStatus" Alias="TaskStatus" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Captured from the Laravel API's real pull output: proves the two sides agree on the wire format. -->
+    <None Update="Sync/Fixtures/*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

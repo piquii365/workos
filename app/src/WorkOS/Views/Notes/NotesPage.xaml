@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<common:ViewModelPage x:Class="WorkOS.Views.Notes.NotesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:common="clr-namespace:WorkOS.Views.Common"
+    xmlns:vm="clr-namespace:WorkOS.Core.Notes.ViewModels;assembly=WorkOS.Core"
+    xmlns:notes="clr-namespace:WorkOS.Core.Notes.Entities;assembly=WorkOS.Core"
+    x:TypeArguments="vm:NotesViewModel"
+    x:DataType="vm:NotesViewModel"
+    Title="{Binding Title}">
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="16" RowSpacing="10">
+        <SearchBar Text="{Binding Search}" Placeholder="Search notes" />
+        <HorizontalStackLayout Grid.Row="1" Spacing="8">
+            <Button Text="New note" Command="{Binding NewCommand}" CommandParameter="{x:Static vm:NotesViewModel.QuickKind}" />
+            <Button Text="Meeting" Command="{Binding NewCommand}" CommandParameter="{x:Static vm:NotesViewModel.MeetingKind}" />
+        </HorizontalStackLayout>
+        <Label Grid.Row="2" Text="{Binding Message}" IsVisible="{Binding HasMessage}" Style="{StaticResource Notice}" />
+        <CollectionView Grid.Row="3" ItemsSource="{Binding Notes}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="notes:Note">
+                    <Border Style="{StaticResource Card}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding OpenCommand, Source={RelativeSource AncestorType={x:Type vm:NotesViewModel}}, x:DataType=vm:NotesViewModel}"
+                                CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding Title}" FontAttributes="Bold" />
+                            <Label Text="{Binding UpdatedAt, Converter={StaticResource LocalTime}}" Style="{StaticResource Muted}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</common:ViewModelPage>

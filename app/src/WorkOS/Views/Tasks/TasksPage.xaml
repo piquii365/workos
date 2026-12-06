@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<common:ViewModelPage x:Class="WorkOS.Views.Tasks.TasksPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:common="clr-namespace:WorkOS.Views.Common"
+    xmlns:vm="clr-namespace:WorkOS.Core.Tasks.ViewModels;assembly=WorkOS.Core"
+    x:TypeArguments="vm:TasksViewModel"
+    x:DataType="vm:TasksViewModel"
+    Title="{Binding Title}">
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="16" RowSpacing="12">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <Entry Text="{Binding NewTitle}" Placeholder="Add a task…" ReturnCommand="{Binding AddCommand}" />
+            <Button Grid.Column="1" Text="Add" Command="{Binding AddCommand}" />
+        </Grid>
+        <HorizontalStackLayout Grid.Row="1" Spacing="8">
+            <CheckBox IsChecked="{Binding OverdueOnly}" />
+            <Label Text="Overdue only" VerticalOptions="Center" />
+        </HorizontalStackLayout>
+        <Label Grid.Row="2" Text="{Binding Message}" IsVisible="{Binding HasMessage}" Style="{StaticResource Notice}" />
+        <RefreshView Grid.Row="3" Command="{Binding LoadCommand}" IsRefreshing="{Binding IsBusy}">
+            <CollectionView ItemsSource="{Binding Rows}" SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Text="Nothing open. Add a task above." Style="{StaticResource Muted}" HorizontalOptions="Center" Margin="0,40" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:TaskRowViewModel">
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItem Text="Done" BackgroundColor="{StaticResource Success}"
+                                    Command="{Binding CompleteCommand, Source={RelativeSource AncestorType={x:Type vm:TasksViewModel}}, x:DataType=vm:TasksViewModel}"
+                                    CommandParameter="{Binding .}" />
+                            </SwipeView.RightItems>
+                            <Border Style="{StaticResource Card}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding OpenCommand, Source={RelativeSource AncestorType={x:Type vm:TasksViewModel}}, x:DataType=vm:TasksViewModel}"
+                                        CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Text="{Binding Title}" FontAttributes="Bold" />
+                                    <Label Text="{Binding DueText}" Style="{StaticResource Muted}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</common:ViewModelPage>

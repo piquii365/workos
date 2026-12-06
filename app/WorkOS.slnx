@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WorkOS.Core/WorkOS.Core.csproj" />
+    <Project Path="src/WorkOS/WorkOS.csproj">
+      <Deploy Solution="Debug|*" />
+    </Project>
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WorkOS.Core.Tests/WorkOS.Core.Tests.csproj" />
+  </Folder>
+</Solution>

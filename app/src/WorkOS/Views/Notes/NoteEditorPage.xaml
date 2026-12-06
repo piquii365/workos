@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<common:ViewModelPage x:Class="WorkOS.Views.Notes.NoteEditorPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:common="clr-namespace:WorkOS.Views.Common"
+    xmlns:vm="clr-namespace:WorkOS.Core.Notes.ViewModels;assembly=WorkOS.Core"
+    x:TypeArguments="vm:NoteEditorViewModel"
+    x:DataType="vm:NoteEditorViewModel"
+    Title="{Binding Title}">
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Padding="16" RowSpacing="8">
+        <Entry Text="{Binding NoteTitle}" Placeholder="Title" FontAttributes="Bold" FontSize="18" />
+        <Label Grid.Row="1" Style="{StaticResource Muted}"
+               Text="[] action   ? question   ! decision   @name for a promise" />
+        <Label Grid.Row="2" Text="{Binding Message}" IsVisible="{Binding HasMessage}" Style="{StaticResource Notice}" />
+        <Editor Grid.Row="3" Text="{Binding Body}" AutoSize="Disabled" Placeholder="Write…" />
+        <Button Grid.Row="4" Text="Finish" Command="{Binding FinishCommand}" />
+    </Grid>
+</common:ViewModelPage>

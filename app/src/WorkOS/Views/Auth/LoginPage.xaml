@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<common:ViewModelPage x:Class="WorkOS.Views.Auth.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:common="clr-namespace:WorkOS.Views.Common"
+    xmlns:vm="clr-namespace:WorkOS.Core.Auth.ViewModels;assembly=WorkOS.Core"
+    x:TypeArguments="vm:LoginViewModel"
+    x:DataType="vm:LoginViewModel"
+    Title="{Binding Title}">
+    <VerticalStackLayout Padding="24" Spacing="12" VerticalOptions="Center" MaximumWidthRequest="420">
+        <Label Text="WorkOS" FontSize="32" FontAttributes="Bold" HorizontalOptions="Center" />
+        <Label Text="{Binding Message}" IsVisible="{Binding HasMessage}" Style="{StaticResource Notice}" />
+        <Entry Text="{Binding Email}" Placeholder="Email" Keyboard="Email" />
+        <Entry Text="{Binding Password}" Placeholder="Password" IsPassword="True" ReturnCommand="{Binding SignInCommand}" />
+        <Button Text="Sign in" Command="{Binding SignInCommand}" />
+        <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+    </VerticalStackLayout>
+</common:ViewModelPage>

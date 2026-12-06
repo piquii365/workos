@@ -1,0 +1,18 @@
+# .NET
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+
+# Secrets: never commit
+.env
+*.keystore
+*.jks
+google-services.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

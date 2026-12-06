@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<common:ViewModelPage x:Class="WorkOS.Views.Today.TodayPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:common="clr-namespace:WorkOS.Views.Common"
+    xmlns:vm="clr-namespace:WorkOS.Core.Today.ViewModels;assembly=WorkOS.Core"
+    xmlns:tasks="clr-namespace:WorkOS.Core.Tasks.ViewModels;assembly=WorkOS.Core"
+    xmlns:promises="clr-namespace:WorkOS.Core.Promises.Entities;assembly=WorkOS.Core"
+    x:TypeArguments="vm:TodayViewModel"
+    x:DataType="vm:TodayViewModel"
+    Title="{Binding Title}">
+    <RefreshView Command="{Binding SyncNowCommand}" IsRefreshing="{Binding IsBusy}">
+        <ScrollView>
+            <VerticalStackLayout Padding="16" Spacing="10">
+                <Label Text="{Binding SyncText}" Style="{StaticResource Muted}" />
+                <Label Text="{Binding Message}" IsVisible="{Binding HasMessage}" Style="{StaticResource Notice}" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Border Style="{StaticResource Card}">
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding OpenLoopsCommand}" /></Border.GestureRecognizers>
+                        <VerticalStackLayout>
+                            <Label Text="{Binding OpenLoops}" FontSize="28" FontAttributes="Bold" />
+                            <Label Text="open loops" Style="{StaticResource Muted}" />
+                            <Label Text="{Binding OldLoops, StringFormat='{0} older than a week'}" TextColor="{StaticResource Warning}" FontSize="12" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource Card}">
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding OpenPromisesCommand}" /></Border.GestureRecognizers>
+                        <VerticalStackLayout>
+                            <Label Text="{Binding OpenPromises}" FontSize="28" FontAttributes="Bold" />
+                            <Label Text="open promises" Style="{StaticResource Muted}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Label Text="Due today and overdue" Style="{StaticResource Heading}" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Tasks}">
+                    <BindableLayout.EmptyView>
+                        <Label Text="Nothing due today." Style="{StaticResource Muted}" />
+                    </BindableLayout.EmptyView>
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="tasks:TaskRowViewModel">
+                            <Border Style="{StaticResource Card}">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Title}" FontAttributes="Bold" />
+                                    <Label Text="{Binding DueText}" Style="{StaticResource Muted}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Label Text="Promises due" Style="{StaticResource Heading}" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding PromisesDue}">
+                    <BindableLayout.EmptyView>
+                        <Label Text="No promises due today." Style="{StaticResource Muted}" />
+                    </BindableLayout.EmptyView>
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="promises:Commitment">
+                            <Border Style="{StaticResource Card}">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding What}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Person, StringFormat='To {0}'}" Style="{StaticResource Muted}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+</common:ViewModelPage>

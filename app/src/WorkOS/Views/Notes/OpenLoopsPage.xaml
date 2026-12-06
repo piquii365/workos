@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<common:ViewModelPage x:Class="WorkOS.Views.Notes.OpenLoopsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:common="clr-namespace:WorkOS.Views.Common"
+    xmlns:vm="clr-namespace:WorkOS.Core.Notes.ViewModels;assembly=WorkOS.Core"
+    x:TypeArguments="vm:OpenLoopsViewModel"
+    x:DataType="vm:OpenLoopsViewModel"
+    Title="{Binding Title}">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="8">
+        <Label Text="{Binding Count, StringFormat='{0} items still need a decision'}" Style="{StaticResource Heading}" />
+        <Label Grid.Row="1" Text="{Binding Message}" IsVisible="{Binding HasMessage}" Style="{StaticResource Notice}" />
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Rows}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:OpenLoopRow">
+                    <Border Style="{StaticResource Card}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding OpenCommand, Source={RelativeSource AncestorType={x:Type vm:OpenLoopsViewModel}}, x:DataType=vm:OpenLoopsViewModel}"
+                                CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="{Binding Item.Text}" />
+                            <Label Grid.Column="1" Text="{Binding Age}" Style="{StaticResource Muted}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</common:ViewModelPage>
